@@ -1,0 +1,319 @@
+[
+  {
+    "table": {
+      "format": "parquet"
+    },
+    "seed": 201,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            null,
+            8,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "overwritePartition",
+        "rows": [
+          [
+            3,
+            4,
+            5,
+            0
+          ]
+        ],
+        "query": "distinct"
+      },
+      {
+        "op": "overwrite",
+        "rows": [
+          [
+            4,
+            8,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "op": "refresh",
+        "query": "aggregate"
+      }
+    ]
+  },
+  {
+    "table": {
+      "format": "parquet"
+    },
+    "seed": 202,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            null,
+            8,
+            1
+          ],
+          [
+            1,
+            5,
+            6,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "update",
+        "id": 1,
+        "pt": 0,
+        "set": null,
+        "query": "filter"
+      },
+      {
+        "op": "update",
+        "id": 1,
+        "pt": 0,
+        "set": 17,
+        "query": "aggregate"
+      },
+      {
+        "op": "delete",
+        "id": 1,
+        "pt": 0,
+        "query": "point"
+      },
+      {
+        "op": "refresh"
+      }
+    ]
+  },
+  {
+    "table": {
+      "format": "parquet"
+    },
+    "seed": 203,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            2,
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "add"
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            2,
+            4,
+            5,
+            1,
+            7
+          ]
+        ]
+      },
+      {
+        "op": "rename"
+      },
+      {
+        "op": "widen"
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            3,
+            4294967297,
+            null,
+            1,
+            9
+          ]
+        ],
+        "query": "aggregate"
+      },
+      {
+        "op": "drop"
+      },
+      {
+        "op": "add"
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            4,
+            -7,
+            2,
+            0,
+            11
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "table": {
+      "format": "orc"
+    },
+    "seed": 204,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            null,
+            8,
+            1
+          ]
+        ]
+      }
+    ],
+    "random": {
+      "steps": 30,
+      "weights": {
+        "insert": 5,
+        "overwrite": 1,
+        "refresh": 1,
+        "overwritePartition": 2,
+        "update": 2,
+        "delete": 2,
+        "add": 1,
+        "rename": 1,
+        "widen": 1,
+        "drop": 1
+      },
+      "options": {
+        "batchSize": {
+          "min": 2,
+          "max": 6
+        },
+        "partitionCount": 3,
+        "existingKeyRatio": 0.5,
+        "nullRatio": 0.25,
+        "boundaryValueRatio": 0.15,
+        "queries": [
+          "aggregate",
+          "range",
+          "point"
+        ]
+      }
+    }
+  },
+  {
+    "table": {
+      "format": "parquet"
+    },
+    "seed": 205,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            null,
+            8,
+            1
+          ]
+        ]
+      }
+    ],
+    "random": [
+      {
+        "steps": 1,
+        "weights": {
+          "insert": 1
+        },
+        "options": {
+          "batchSize": {
+            "min": 10,
+            "max": 10
+          },
+          "partitionCount": 3,
+          "existingKeyRatio": 0
+        }
+      },
+      {
+        "steps": 8,
+        "weights": {
+          "insert": {
+            "weight": 3,
+            "existingKeyRatio": 0.9
+          },
+          "overwritePartition": 1
+        },
+        "options": {
+          "queries": [
+            "point",
+            "aggregate"
+          ],
+          "batchSize": {
+            "min": 1,
+            "max": 3
+          }
+        }
+      }
+    ]
+  }
+]

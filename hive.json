@@ -1,0 +1,230 @@
+[
+  {
+    "table": {
+      "format": "parquet"
+    },
+    "seed": 301,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            null,
+            8,
+            1
+          ],
+          [
+            3,
+            5,
+            7,
+            2
+          ]
+        ]
+      },
+      {
+        "op": "overwrite",
+        "rows": [
+          [
+            4,
+            9,
+            6,
+            0
+          ],
+          [
+            5,
+            -7,
+            null,
+            1
+          ]
+        ],
+        "query": "aggregate"
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            4,
+            9,
+            6,
+            0
+          ]
+        ],
+        "query": "distinct"
+      },
+      {
+        "op": "refresh"
+      }
+    ]
+  },
+  {
+    "table": {
+      "format": "orc"
+    },
+    "seed": 302,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            null,
+            8,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "overwritePartition",
+        "rows": [
+          [
+            5,
+            7,
+            null,
+            0
+          ],
+          [
+            6,
+            -7,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "refresh",
+        "query": "project"
+      },
+      {
+        "op": "overwritePartition",
+        "rows": [
+          [
+            8,
+            2,
+            9,
+            2
+          ]
+        ]
+      },
+      {
+        "op": "refresh",
+        "query": "topN"
+      }
+    ]
+  },
+  {
+    "table": {
+      "format": "orc"
+    },
+    "seed": 303,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            null,
+            8,
+            1
+          ]
+        ]
+      }
+    ],
+    "random": {
+      "steps": 30,
+      "weights": {
+        "insert": 5,
+        "overwrite": 1,
+        "refresh": 1,
+        "overwritePartition": 2
+      },
+      "options": {
+        "batchSize": {
+          "min": 2,
+          "max": 6
+        },
+        "partitionCount": 3,
+        "existingKeyRatio": 0.5,
+        "nullRatio": 0.25,
+        "boundaryValueRatio": 0.15,
+        "queries": [
+          "aggregate",
+          "range",
+          "point"
+        ]
+      }
+    }
+  },
+  {
+    "table": {
+      "format": "parquet"
+    },
+    "seed": 304,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            -7,
+            2,
+            1
+          ],
+          [
+            1,
+            null,
+            5,
+            1
+          ],
+          [
+            2,
+            12,
+            8,
+            0
+          ]
+        ],
+        "query": "aggregate"
+      },
+      {
+        "op": "refresh",
+        "query": "range"
+      }
+    ]
+  }
+]
