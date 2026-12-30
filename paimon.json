@@ -1118,5 +1118,60 @@
         "predicate": "all"
       }
     ]
+  },
+  {
+    "table": {
+      "types": [
+        "decimal",
+        "date",
+        "timestamp",
+        "array",
+        "struct",
+        "payload",
+        "recordsByKey",
+        "mixed"
+      ],
+      "partitions": 3,
+      "format": "orc",
+      "model": "deduplicate"
+    },
+    "seed": 9303,
+    "actions": [
+      {
+        "op": "insert",
+        "count": 32769,
+        "offset": 2,
+        "batch": 0,
+        "writer": "rust"
+      },
+      {
+        "op": "add"
+      },
+      {
+        "op": "insert",
+        "count": 4097,
+        "offset": 7,
+        "batch": 1,
+        "writer": "spark"
+      },
+      {
+        "op": "update",
+        "batch": 0
+      },
+      {
+        "op": "delete",
+        "batch": 1
+      },
+      {
+        "op": "drop"
+      },
+      {
+        "op": "overwrite",
+        "count": 4097,
+        "offset": 4,
+        "batch": 2,
+        "writer": "jni"
+      }
+    ]
   }
 ]

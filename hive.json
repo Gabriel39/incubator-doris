@@ -393,6 +393,46 @@
   },
   {
     "table": {
+      "types": [
+        "decimal",
+        "date",
+        "timestamp",
+        "array",
+        "struct",
+        "payload",
+        "recordsByKey",
+        "mixed"
+      ],
+      "partitions": 3,
+      "format": "orc"
+    },
+    "seed": 9203,
+    "actions": [
+      {
+        "op": "insert",
+        "count": 32769,
+        "offset": 2,
+        "batch": 0,
+        "writer": "doris"
+      },
+      {
+        "op": "insert",
+        "count": 4097,
+        "offset": 7,
+        "batch": 1,
+        "writer": "doris"
+      },
+      {
+        "op": "overwrite",
+        "count": 4097,
+        "offset": 4,
+        "batch": 2,
+        "writer": "doris"
+      }
+    ]
+  },
+  {
+    "table": {
       "format": "parquet"
     },
     "seed": 304,

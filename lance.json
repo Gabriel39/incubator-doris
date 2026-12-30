@@ -367,5 +367,58 @@
         "op": "read"
       }
     ]
+  },
+  {
+    "table": {
+      "types": [
+        "string",
+        "int",
+        "bigint",
+        "array",
+        "maps",
+        "nested",
+        "prices",
+        "times",
+        "deep"
+      ],
+      "partitions": 3,
+      "format": "lance"
+    },
+    "seed": 9404,
+    "actions": [
+      {
+        "op": "insert",
+        "count": 65537,
+        "offset": 7,
+        "batch": 0,
+        "writer": "pylance"
+      }
+    ],
+    "random": {
+      "steps": 5,
+      "weights": {
+        "insert": 6,
+        "overwrite": 2,
+        "read": 1,
+        "refresh": 1,
+        "add": 1,
+        "drop": 1,
+        "update": 2,
+        "delete": 1,
+        "compact": 1
+      },
+      "options": {
+        "counts": [
+          4095,
+          4096,
+          4097,
+          8193,
+          65537
+        ],
+        "writers": [
+          "pylance"
+        ]
+      }
+    }
   }
 ]

@@ -797,6 +797,34 @@
   },
   {
     "table": {
+      "types": [
+        "boolean",
+        "bigint",
+        "string",
+        "decimal",
+        "array",
+        "map",
+        "struct",
+        "records",
+        "binary"
+      ],
+      "partitions": 7,
+      "format": "parquet",
+      "version": 3
+    },
+    "seed": 9101,
+    "actions": [
+      {
+        "op": "insert",
+        "count": 1000000,
+        "offset": 2,
+        "batch": 0,
+        "writer": "doris"
+      }
+    ]
+  },
+  {
+    "table": {
       "format": "parquet"
     },
     "seed": 205,
