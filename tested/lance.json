@@ -1,0 +1,430 @@
+[
+  {
+    "table": {
+      "format": "lance"
+    },
+    "seed": 113,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            2,
+            null,
+            0
+          ],
+          [
+            1,
+            2,
+            null,
+            0
+          ],
+          [
+            2,
+            null,
+            3,
+            1
+          ]
+        ],
+        "query": "aggregate"
+      },
+      {
+        "op": "update",
+        "id": 1,
+        "pt": 0,
+        "set": 8
+      },
+      {
+        "op": "delete",
+        "id": 2,
+        "pt": 1
+      },
+      {
+        "op": "add"
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            3,
+            null,
+            0,
+            1,
+            12
+          ]
+        ]
+      },
+      {
+        "op": "rename"
+      },
+      {
+        "op": "widen"
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            4,
+            4294967297,
+            null,
+            2,
+            9
+          ]
+        ],
+        "query": "range"
+      },
+      {
+        "op": "drop"
+      },
+      {
+        "op": "overwrite",
+        "rows": [
+          [
+            0,
+            7,
+            3,
+            2
+          ]
+        ],
+        "query": "distinct"
+      },
+      {
+        "op": "refresh"
+      }
+    ],
+    "random": {
+      "steps": 4,
+      "weights": {
+        "insert": 5,
+        "overwrite": 1,
+        "add": 1,
+        "drop": 1,
+        "rename": 1,
+        "delete": 2,
+        "update": 2
+      },
+      "options": {
+        "batchSize": {
+          "min": 2,
+          "max": 5
+        },
+        "existingKeyRatio": 0.5,
+        "nullRatio": 0.3,
+        "boundaryValueRatio": 0.25
+      }
+    }
+  },
+  {
+    "table": {
+      "format": "lance"
+    },
+    "seed": 321,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            4,
+            null,
+            0
+          ],
+          [
+            2,
+            null,
+            3,
+            0
+          ],
+          [
+            3,
+            7,
+            9,
+            1
+          ],
+          [
+            4,
+            4,
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            5,
+            10,
+            6,
+            0
+          ],
+          [
+            6,
+            20,
+            null,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "compact"
+      },
+      {
+        "op": "createIndex"
+      },
+      {
+        "op": "checkpoint"
+      },
+      {
+        "op": "merge",
+        "rows": [
+          [
+            1,
+            null,
+            42,
+            0
+          ],
+          [
+            11,
+            8,
+            15,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "update",
+        "column": "n",
+        "predicate": "value",
+        "value": null,
+        "set": 9
+      },
+      {
+        "op": "delete",
+        "predicate": "range",
+        "low": 2,
+        "high": 3
+      },
+      {
+        "op": "restore"
+      },
+      {
+        "op": "deleteAll"
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            5,
+            10,
+            6,
+            0
+          ],
+          [
+            6,
+            20,
+            null,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "read"
+      }
+    ]
+  },
+  {
+    "table": {
+      "format": "lance"
+    },
+    "seed": 601,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            10,
+            null,
+            0
+          ],
+          [
+            2,
+            null,
+            3,
+            0
+          ],
+          [
+            3,
+            15,
+            0,
+            1
+          ],
+          [
+            4,
+            4,
+            4,
+            1
+          ]
+        ]
+      }
+    ],
+    "random": [
+      {
+        "steps": 5,
+        "weights": {
+          "insert": 6,
+          "overwrite": 1
+        },
+        "options": {
+          "batchSize": {
+            "min": 2,
+            "max": 6
+          },
+          "nullRatio": 0.3,
+          "existingKeyRatio": 0.6,
+          "partitionCount": 3
+        }
+      },
+      {
+        "steps": 10,
+        "weights": {
+          "insert": 6,
+          "overwrite": 1,
+          "read": 1,
+          "delete": {
+            "weight": 2,
+            "predicates": {
+              "key": 4,
+              "id": 2,
+              "value": 2,
+              "partition": 1,
+              "range": 2
+            }
+          },
+          "update": {
+            "weight": 4,
+            "predicates": {
+              "key": 4,
+              "id": 2,
+              "value": 2,
+              "partition": 1,
+              "range": 2
+            },
+            "columns": [
+              "v",
+              "n"
+            ]
+          },
+          "merge": 3,
+          "compact": 1,
+          "createIndex": 2,
+          "checkpoint": 2,
+          "restore": 2,
+          "add": 1,
+          "rename": 1,
+          "drop": 1,
+          "widen": 1
+        },
+        "options": {
+          "batchSize": {
+            "min": 2,
+            "max": 6
+          },
+          "nullRatio": 0.3,
+          "existingKeyRatio": 0.6,
+          "partitionCount": 3
+        }
+      }
+    ]
+  },
+  {
+    "table": {
+      "format": "lance"
+    },
+    "seed": 812,
+    "actions": [
+      {
+        "op": "insert",
+        "query": "window",
+        "rows": [
+          [
+            0,
+            null,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            8,
+            1
+          ],
+          [
+            3,
+            -2,
+            7,
+            0
+          ],
+          [
+            3,
+            -2,
+            7,
+            0
+          ],
+          [
+            3,
+            7,
+            7,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "read",
+        "query": "aggregate"
+      },
+      {
+        "op": "read",
+        "query": "filter"
+      },
+      {
+        "op": "read",
+        "query": "range"
+      },
+      {
+        "op": "read",
+        "query": "topN"
+      },
+      {
+        "op": "read",
+        "query": "distinct"
+      },
+      {
+        "op": "read",
+        "query": "project"
+      },
+      {
+        "op": "read",
+        "query": "semiJoin"
+      },
+      {
+        "op": "read",
+        "query": "point"
+      },
+      {
+        "op": "read",
+        "query": "unionAll"
+      },
+      {
+        "op": "read",
+        "query": "nullSafe"
+      },
+      {
+        "op": "read",
+        "query": "having"
+      }
+    ]
+  }
+]

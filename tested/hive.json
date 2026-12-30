@@ -1,0 +1,410 @@
+[
+  {
+    "table": {
+      "format": "parquet"
+    },
+    "seed": 111,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            2,
+            null,
+            0
+          ],
+          [
+            1,
+            2,
+            null,
+            0
+          ],
+          [
+            2,
+            null,
+            3,
+            1
+          ]
+        ],
+        "query": "aggregate"
+      },
+      {
+        "op": "overwritePartition",
+        "rows": [
+          [
+            3,
+            0,
+            null,
+            0
+          ]
+        ],
+        "query": "topN"
+      },
+      {
+        "op": "overwrite",
+        "rows": [
+          [
+            0,
+            7,
+            3,
+            2
+          ]
+        ],
+        "query": "distinct"
+      },
+      {
+        "op": "refresh"
+      }
+    ],
+    "random": {
+      "steps": 4,
+      "weights": {
+        "insert": 5,
+        "overwrite": 1,
+        "overwritePartition": 2
+      },
+      "options": {
+        "batchSize": {
+          "min": 2,
+          "max": 5
+        },
+        "existingKeyRatio": 0.5,
+        "nullRatio": 0.3,
+        "boundaryValueRatio": 0.25
+      }
+    }
+  },
+  {
+    "table": {
+      "format": "orc"
+    },
+    "seed": 112,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            2,
+            null,
+            0
+          ],
+          [
+            1,
+            2,
+            null,
+            0
+          ],
+          [
+            2,
+            null,
+            3,
+            1
+          ]
+        ],
+        "query": "aggregate"
+      }
+    ],
+    "random": {
+      "steps": 4,
+      "weights": {
+        "insert": 5,
+        "overwrite": 1,
+        "overwritePartition": 2
+      },
+      "options": {
+        "batchSize": {
+          "min": 2,
+          "max": 5
+        },
+        "existingKeyRatio": 0.5,
+        "nullRatio": 0.3,
+        "boundaryValueRatio": 0.25
+      }
+    }
+  },
+  {
+    "table": {
+      "format": "parquet",
+      "partition": "identity",
+      "hiveDdl": true
+    },
+    "seed": 221,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            4,
+            null,
+            0
+          ],
+          [
+            2,
+            null,
+            3,
+            0
+          ],
+          [
+            3,
+            7,
+            9,
+            1
+          ],
+          [
+            4,
+            4,
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "hiveInsert",
+        "rows": [
+          [
+            10,
+            3,
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "copyPartition",
+        "pt": 1
+      },
+      {
+        "op": "insertPartition",
+        "rows": [
+          [
+            8,
+            5,
+            9,
+            1
+          ],
+          [
+            9,
+            1,
+            8,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "dropPartition",
+        "pt": 1
+      },
+      {
+        "op": "add"
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            6,
+            null,
+            8,
+            1,
+            7
+          ]
+        ]
+      },
+      {
+        "op": "truncate"
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            2,
+            6,
+            null,
+            0,
+            3
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "table": {
+      "format": "orc",
+      "partition": "none",
+      "hiveDdl": true
+    },
+    "seed": 222,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            4,
+            null,
+            0
+          ],
+          [
+            2,
+            null,
+            3,
+            0
+          ],
+          [
+            3,
+            7,
+            9,
+            1
+          ],
+          [
+            4,
+            4,
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "hiveInsert",
+        "rows": [
+          [
+            10,
+            3,
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "copyPartition",
+        "pt": 1
+      },
+      {
+        "op": "overwrite",
+        "rows": [
+          [
+            5,
+            3,
+            null,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "add"
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            6,
+            null,
+            8,
+            1,
+            7
+          ]
+        ]
+      },
+      {
+        "op": "truncate"
+      },
+      {
+        "op": "insert",
+        "rows": [
+          [
+            2,
+            6,
+            null,
+            0,
+            3
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "table": {
+      "format": "orc",
+      "hiveDdl": true
+    },
+    "seed": 603,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            10,
+            null,
+            0
+          ],
+          [
+            2,
+            null,
+            3,
+            0
+          ],
+          [
+            3,
+            15,
+            0,
+            1
+          ],
+          [
+            4,
+            4,
+            4,
+            1
+          ]
+        ]
+      }
+    ],
+    "random": [
+      {
+        "steps": 5,
+        "weights": {
+          "insert": 6,
+          "overwrite": 1,
+          "insertPartition": 3,
+          "overwritePartition": 1,
+          "hiveInsert": 3
+        },
+        "options": {
+          "batchSize": {
+            "min": 2,
+            "max": 6
+          },
+          "nullRatio": 0.3,
+          "existingKeyRatio": 0.6,
+          "partitionCount": 3
+        }
+      },
+      {
+        "steps": 10,
+        "weights": {
+          "insert": 6,
+          "overwrite": 1,
+          "read": 1,
+          "insertPartition": 3,
+          "overwritePartition": 1,
+          "add": 1,
+          "truncate": 1,
+          "dropPartition": 2,
+          "copyPartition": 3,
+          "refresh": 1
+        },
+        "options": {
+          "batchSize": {
+            "min": 2,
+            "max": 6
+          },
+          "nullRatio": 0.3,
+          "existingKeyRatio": 0.6,
+          "partitionCount": 3
+        }
+      }
+    ]
+  }
+]

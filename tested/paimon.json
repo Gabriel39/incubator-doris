@@ -1,0 +1,1315 @@
+[
+  {
+    "table": {
+      "model": "deduplicate",
+      "format": "parquet"
+    },
+    "seed": 41,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            10,
+            5,
+            1
+          ],
+          [
+            1,
+            9,
+            8,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "insert",
+        "writer": "jni",
+        "rows": [
+          [
+            1,
+            null,
+            6,
+            1
+          ]
+        ],
+        "query": "aggregate"
+      },
+      {
+        "op": "widen"
+      },
+      {
+        "op": "rename"
+      },
+      {
+        "op": "add"
+      },
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            1,
+            4294967297,
+            null,
+            1,
+            7
+          ]
+        ],
+        "query": "project"
+      },
+      {
+        "op": "schemaEvolution",
+        "executor": "spark",
+        "change": "reorderColumn",
+        "column": "extra",
+        "after": "id",
+        "query": "point"
+      },
+      {
+        "op": "drop"
+      },
+      {
+        "op": "compact",
+        "query": "aggregate"
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "append",
+      "format": "orc",
+      "dv": true
+    },
+    "seed": 42,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            null,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "delete",
+        "id": 1,
+        "pt": 1,
+        "requireVector": true
+      },
+      {
+        "op": "insert",
+        "writer": "jni",
+        "rows": [
+          [
+            1,
+            -5,
+            2,
+            1
+          ]
+        ],
+        "query": "aggregate"
+      },
+      {
+        "op": "compact",
+        "selector": "mostFiles",
+        "count": 1,
+        "query": "distinct"
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "append",
+      "format": "avro"
+    },
+    "seed": 43,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            null,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "overwrite",
+        "writer": "jni",
+        "rows": [
+          [
+            2,
+            7,
+            4,
+            1
+          ]
+        ],
+        "query": "project"
+      }
+    ],
+    "random": {
+      "steps": 3,
+      "weights": {
+        "insert": 4,
+        "overwrite": 1,
+        "compact": 1
+      }
+    }
+  },
+  {
+    "table": {
+      "model": "partial-update",
+      "format": "row"
+    },
+    "seed": 44,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "jni",
+        "rows": [
+          [
+            1,
+            10,
+            6,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            1,
+            null,
+            9,
+            1
+          ]
+        ],
+        "query": "project"
+      },
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            -3,
+            null,
+            1
+          ]
+        ],
+        "query": "aggregate"
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "aggregation",
+      "format": "orc"
+    },
+    "seed": 45,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            10,
+            5,
+            1
+          ],
+          [
+            2,
+            null,
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            1,
+            -3,
+            3,
+            1
+          ],
+          [
+            2,
+            8,
+            9,
+            1
+          ]
+        ],
+        "query": "aggregate"
+      },
+      {
+        "op": "insert",
+        "writer": "jni",
+        "rows": [
+          [
+            1,
+            null,
+            8,
+            1
+          ]
+        ],
+        "query": "project"
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "first-row",
+      "format": "parquet"
+    },
+    "seed": 46,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            10,
+            null,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            1,
+            -2,
+            9,
+            1
+          ],
+          [
+            2,
+            5,
+            9,
+            1
+          ]
+        ],
+        "query": "project"
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "deduplicate",
+      "format": "parquet"
+    },
+    "seed": 71,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            20,
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "widen"
+      }
+    ],
+    "random": [
+      {
+        "steps": 1,
+        "weights": {
+          "insert": 1
+        },
+        "options": {
+          "writers": {
+            "rust": 1
+          },
+          "batchSize": {
+            "min": 8,
+            "max": 8
+          },
+          "partitionCount": 2,
+          "existingKeyRatio": 0,
+          "existingPartitionRatio": 0,
+          "boundaryValueRatio": 1,
+          "nullRatio": 0,
+          "queries": {
+            "aggregate": 1
+          }
+        }
+      },
+      {
+        "steps": 2,
+        "weights": {
+          "insert": {
+            "weight": 5,
+            "writers": {
+              "spark": 1,
+              "jni": 2
+            },
+            "existingKeyRatio": 1
+          },
+          "compact": {
+            "weight": 1,
+            "queries": [
+              "project"
+            ]
+          }
+        },
+        "options": {
+          "batchSize": {
+            "min": 2,
+            "max": 4
+          },
+          "nullRatio": 0.5
+        }
+      },
+      {
+        "steps": 1,
+        "weights": {
+          "overwrite": {
+            "weight": 1,
+            "writers": [
+              "rust"
+            ],
+            "batchSize": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "deduplicate",
+      "format": "parquet"
+    },
+    "seed": 72,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            20,
+            3,
+            1
+          ],
+          [
+            2,
+            null,
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "schemaEvolution",
+        "change": "addColumn",
+        "column": "c1",
+        "executor": "doris",
+        "type": "INT",
+        "defaultValue": 7
+      },
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            3,
+            4,
+            8,
+            0,
+            null
+          ]
+        ]
+      },
+      {
+        "op": "update",
+        "id": 1,
+        "pt": 0,
+        "set": 17
+      },
+      {
+        "op": "schemaEvolution",
+        "change": "reorderColumn",
+        "column": "c1",
+        "executor": "spark",
+        "after": "id"
+      },
+      {
+        "op": "schemaEvolution",
+        "change": "renameColumn",
+        "column": "c1",
+        "executor": "doris",
+        "to": "c2"
+      },
+      {
+        "op": "schemaEvolution",
+        "change": "modifyColumnType",
+        "column": "c2",
+        "executor": "doris",
+        "type": "BIGINT"
+      },
+      {
+        "op": "insert",
+        "writer": "jni",
+        "rows": [
+          [
+            4,
+            -1,
+            2,
+            0,
+            4294967297
+          ]
+        ]
+      },
+      {
+        "op": "schemaEvolution",
+        "change": "dropColumn",
+        "column": "c2",
+        "executor": "spark"
+      },
+      {
+        "op": "schemaEvolution",
+        "change": "addColumn",
+        "column": "c2",
+        "executor": "spark",
+        "type": "INT"
+      },
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            5,
+            3,
+            2,
+            1,
+            8
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "deduplicate",
+      "format": "parquet"
+    },
+    "seed": 73,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            20,
+            3,
+            1
+          ],
+          [
+            2,
+            null,
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "schemaEvolution",
+        "change": "addColumn",
+        "column": "payload",
+        "executor": "spark",
+        "type": "STRUCT"
+      },
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            3,
+            4,
+            5,
+            1,
+            22
+          ]
+        ]
+      },
+      {
+        "op": "schemaEvolution",
+        "change": "addNestedField",
+        "column": "payload.f1",
+        "executor": "spark"
+      },
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            4,
+            6,
+            2,
+            1,
+            12,
+            42
+          ]
+        ],
+        "query": "topN"
+      },
+      {
+        "op": "schemaEvolution",
+        "change": "renameNestedField",
+        "column": "payload.f1",
+        "executor": "spark",
+        "to": "payload.f2"
+      },
+      {
+        "op": "schemaEvolution",
+        "change": "dropNestedField",
+        "column": "payload.f2",
+        "executor": "spark"
+      },
+      {
+        "op": "insert",
+        "writer": "jni",
+        "rows": [
+          [
+            5,
+            7,
+            8,
+            1,
+            33
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "deduplicate",
+      "format": "parquet"
+    },
+    "seed": 74,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            20,
+            3,
+            1
+          ],
+          [
+            2,
+            null,
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "createTag"
+      },
+      {
+        "op": "update",
+        "predicate": "id",
+        "id": 1,
+        "set": null
+      },
+      {
+        "op": "delete",
+        "predicate": "value",
+        "value": null
+      },
+      {
+        "op": "readTag",
+        "query": "point"
+      },
+      {
+        "op": "rollback"
+      },
+      {
+        "op": "dropTag"
+      },
+      {
+        "op": "truncate"
+      },
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            7,
+            1,
+            2,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "append",
+      "format": "parquet"
+    },
+    "seed": 75,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            20,
+            3,
+            1
+          ],
+          [
+            2,
+            null,
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            5,
+            4,
+            2,
+            1
+          ],
+          [
+            4,
+            9,
+            3,
+            0
+          ]
+        ],
+        "query": "range"
+      },
+      {
+        "op": "compact",
+        "selector": "mostFiles",
+        "count": 1,
+        "minInputFiles": 2,
+        "requirePhysicalRewrite": true,
+        "query": "distinct"
+      },
+      {
+        "op": "overwritePartition",
+        "writer": "rust",
+        "rows": [
+          [
+            1,
+            2,
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "overwritePartition",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            3,
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "overwritePartition",
+        "writer": "jni",
+        "rows": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "compact",
+        "strategy": "minor",
+        "partitions": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "append",
+      "format": "orc",
+      "dv": true
+    },
+    "seed": 76,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            null,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "delete",
+        "id": 1,
+        "pt": 1,
+        "requireVector": true
+      }
+    ],
+    "random": [
+      {
+        "steps": 1,
+        "weights": {
+          "compact": {
+            "weight": 1,
+            "scopes": {
+              "singlePartition": 1
+            },
+            "partitionSelection": {
+              "withDeletionVectors": 1
+            },
+            "minInputFiles": 1
+          }
+        }
+      },
+      {
+        "steps": 1,
+        "weights": {
+          "update": {
+            "weight": 1,
+            "predicates": {
+              "partition": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "append",
+      "format": "parquet"
+    },
+    "seed": 77,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "spark",
+        "rows": [
+          [
+            1,
+            10,
+            2,
+            0
+          ],
+          [
+            1,
+            20,
+            3,
+            1
+          ],
+          [
+            2,
+            null,
+            4,
+            0
+          ]
+        ]
+      }
+    ],
+    "random": [
+      {
+        "steps": 1,
+        "weights": {
+          "schemaEvolution": {
+            "weight": 1,
+            "operations": {
+              "addColumn": 1
+            },
+            "types": {
+              "TINYINT": 1
+            },
+            "executors": {
+              "doris": 1
+            },
+            "defaultValueRatio": 1
+          }
+        }
+      },
+      {
+        "steps": 1,
+        "weights": {
+          "insert": {
+            "weight": 1,
+            "writers": {
+              "rust": 1
+            },
+            "batchSize": {
+              "min": 3,
+              "max": 3
+            },
+            "nullRatio": 0,
+            "boundaryValueRatio": 1
+          }
+        }
+      },
+      {
+        "steps": 1,
+        "weights": {
+          "schemaEvolution": {
+            "weight": 1,
+            "operations": {
+              "reorderColumn": 1
+            },
+            "executors": {
+              "doris": 1
+            }
+          }
+        }
+      },
+      {
+        "steps": 1,
+        "weights": {
+          "compact": {
+            "weight": 1,
+            "strategies": {
+              "full": 1
+            },
+            "scopes": {
+              "singlePartition": 1
+            },
+            "partitionSelection": {
+              "recentlyWritten": 1
+            }
+          }
+        }
+      },
+      {
+        "steps": 1,
+        "weights": {
+          "schemaEvolution": {
+            "weight": 1,
+            "operations": {
+              "addColumn": 1
+            },
+            "types": {
+              "INT": 1
+            },
+            "executors": {
+              "doris": 1
+            },
+            "nullableRatio": 0,
+            "defaultValueRatio": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "deduplicate",
+      "format": "parquet",
+      "bucket": 4
+    },
+    "seed": 411,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            1,
+            4,
+            null,
+            0
+          ],
+          [
+            2,
+            null,
+            3,
+            0
+          ],
+          [
+            3,
+            7,
+            9,
+            1
+          ]
+        ],
+        "query": "semiJoin"
+      },
+      {
+        "op": "insertPartition",
+        "writer": "jni",
+        "rows": [
+          [
+            8,
+            7,
+            9,
+            0
+          ],
+          [
+            9,
+            null,
+            3,
+            0
+          ]
+        ],
+        "query": "window"
+      },
+      {
+        "op": "merge",
+        "rows": [
+          [
+            1,
+            8,
+            42,
+            0
+          ],
+          [
+            11,
+            9,
+            5,
+            1
+          ]
+        ],
+        "query": "nullSafe"
+      },
+      {
+        "op": "update",
+        "predicate": "value",
+        "value": null,
+        "column": "n",
+        "set": 5,
+        "query": "having"
+      },
+      {
+        "op": "delete",
+        "predicate": "range",
+        "low": 2,
+        "high": 4,
+        "query": "unionAll"
+      },
+      {
+        "op": "refresh"
+      },
+      {
+        "op": "read",
+        "query": "aggregate"
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "append",
+      "format": "orc"
+    },
+    "seed": 412,
+    "actions": [
+      {
+        "op": "insertPartition",
+        "writer": "rust",
+        "rows": [
+          [
+            1,
+            null,
+            3,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "op": "insertPartition",
+        "writer": "spark",
+        "rows": [
+          [
+            2,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "update",
+        "predicate": "all",
+        "column": "n",
+        "set": 20
+      },
+      {
+        "op": "delete",
+        "predicate": "all"
+      }
+    ]
+  },
+  {
+    "table": {
+      "format": "parquet",
+      "model": "deduplicate",
+      "bucket": 4
+    },
+    "seed": 602,
+    "actions": [
+      {
+        "op": "insert",
+        "rows": [
+          [
+            1,
+            10,
+            null,
+            0
+          ],
+          [
+            2,
+            null,
+            3,
+            0
+          ],
+          [
+            3,
+            15,
+            0,
+            1
+          ],
+          [
+            4,
+            4,
+            4,
+            1
+          ]
+        ],
+        "writer": "rust"
+      }
+    ],
+    "random": [
+      {
+        "steps": 5,
+        "weights": {
+          "insert": 6,
+          "overwrite": 1,
+          "insertPartition": 3,
+          "overwritePartition": 1
+        },
+        "options": {
+          "batchSize": {
+            "min": 2,
+            "max": 6
+          },
+          "nullRatio": 0.3,
+          "existingKeyRatio": 0.6,
+          "partitionCount": 3,
+          "writers": {
+            "spark": 1,
+            "jni": 1,
+            "rust": 3
+          }
+        }
+      },
+      {
+        "steps": 10,
+        "weights": {
+          "insert": 6,
+          "overwrite": 1,
+          "read": 1,
+          "insertPartition": 3,
+          "overwritePartition": 1,
+          "delete": {
+            "weight": 2,
+            "predicates": {
+              "key": 4,
+              "id": 2,
+              "value": 2,
+              "partition": 1,
+              "range": 2
+            }
+          },
+          "update": {
+            "weight": 4,
+            "predicates": {
+              "key": 4,
+              "id": 2,
+              "value": 2,
+              "partition": 1,
+              "range": 2
+            },
+            "columns": [
+              "v",
+              "n"
+            ]
+          },
+          "merge": 3,
+          "compact": 1,
+          "schemaEvolution": 3,
+          "createTag": 1,
+          "readTag": 1,
+          "rollback": 1,
+          "dropTag": 1
+        },
+        "options": {
+          "batchSize": {
+            "min": 2,
+            "max": 6
+          },
+          "nullRatio": 0.3,
+          "existingKeyRatio": 0.6,
+          "partitionCount": 3,
+          "writers": {
+            "spark": 1,
+            "jni": 1,
+            "rust": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "table": {
+      "model": "aggregation",
+      "format": "parquet"
+    },
+    "seed": 612,
+    "actions": [
+      {
+        "op": "insert",
+        "writer": "rust",
+        "rows": [
+          [
+            1,
+            2147483647,
+            2,
+            0
+          ]
+        ]
+      }
+    ],
+    "random": {
+      "steps": 5,
+      "weights": {
+        "insertPartition": 1
+      },
+      "options": {
+        "partitionCount": 1,
+        "existingKeyRatio": 1,
+        "nullRatio": 0,
+        "boundaryValueRatio": 1
+      }
+    }
+  }
+]
